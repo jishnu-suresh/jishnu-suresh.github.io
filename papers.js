@@ -78,7 +78,7 @@
   ] /* end */;
 
   var box = document.getElementById('net'), svg = box.querySelector('svg'), tip = box.querySelector('.tip'), info = document.getElementById('net-info'), list = document.getElementById('net-list');
-  var NS = 'http://www.w3.org/2000/svg', hint = info.innerHTML, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var NS = 'http://www.w3.org/2000/svg', calm = matchMedia('(prefers-reduced-motion: reduce)');
   var nodes, links, topics, W = 0, H = 0, tall = false, picked = null, over = null, drag = null, heat = 0, running = false, signals = [];
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -257,8 +257,10 @@ var fx = b.x - l.cx, fy = b.y - l.cy, q = Math.hypot(fx, fy) || 1, ux = -fy / q 
   }
   function pick(n) {
     picked = n; paint();
-    if (!n) { info.innerHTML = hint; return; }
     info.replaceChildren(); info.scrollTop = 0;
+    if (!n) return;
+    info.classList.toggle('left', n.x > W / 2);   // the card covers the side away from the choice
+    var shut = el('button', 'shut', '\u00d7'); shut.type = 'button'; shut.setAttribute('aria-label', 'Close'); shut.addEventListener('click', function () { pick(null); }); info.append(shut);
     if (n.topic) {
       var t = TOPICS[n.topic], ul = el('ul');
       info.append(el('h3', '', n.name), el('p', '', t[5]));
