@@ -95,8 +95,9 @@
     TAB.forEach(function (c) { C.push((255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0); });
     for (var k = 0; k < pix.length; k++) if (pix[k] >= 0) d[k] = C[row[pix[k]]];
     if (picked >= 0) for (k = 0; k < pix.length; k++) if (pix[k] === picked && (pix[k - 2] !== picked || pix[k + 2] !== picked || pix[k - 2 * W] !== picked || pix[k + 2 * W] !== picked)) d[k] = 0xffffffff;
-    paint(); tell();
+    paint(); tell(); if (watcher) watcher(state());
   }
+  var watcher; function state() { return { info: info, row: row, f: info && freq(bin), p: picked, v: picked >= 0 ? pickedAt : null }; }   // for glow.js
   function paint() {
     if (!base) return;
     ctx.putImageData(base, 0, 0);
@@ -142,9 +143,10 @@
   function toBin(t) { return Math.round(info.f0 * (Math.pow(freq(info.n - 1) / info.f0, t) - 1) / info.df); }
   function gap(i) { for (var g = 0; g < info.gaps.length; g++) if (i >= info.gaps[g][0] && i < info.gaps[g][1]) return info.gaps[g]; return null; }
 
+  function unpack(url) { return fetch(url).then(function (r) { if (!r.ok) throw r.status; return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }).then(function (a) { return new Uint8Array(a); }); }
   function chunk(path, n) {
     var c = path + '/' + n;
-    if (!cache[c]) { cache[c] = fetch(c + '.bin').then(function (r) { if (!r.ok) throw r.status; return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }).then(function (a) { return new Uint8Array(a); }); cache[c].catch(function () { delete cache[c]; }); }
+    if (!cache[c]) { cache[c] = unpack(c + '.bin'); cache[c].catch(function () { delete cache[c]; }); }
     return cache[c];
   }
   function say(t) { $('msg').hidden = !t; $('msg').textContent = t || ''; map.style.opacity = t ? .15 : 1; }
@@ -241,7 +243,10 @@
     addEventListener('resize', layout);
     var h = location.hash.slice(1).split('-'); if (h.length < 2) h = ['all', h[0]];   // older links hold only a frequency
     want = parseFloat(h[1]) || 200.125; use(h[0]);
-    window.skymap = { ang2pix: ang2pix, test: function () {   // largest round-trip error over all views, in canvas pixels
+    function pixelOf(v) { return ang2pix(v[2], Math.atan2(v[1], v[0])); }
+    window.skymap = { all: all, ang2pix: ang2pix, pixel: pixelOf, unpack: unpack, state: state, watch: function (f) { watcher = f; },
+      pick: function (v) { picked = pixelOf(v); pickedAt = v; draw(); }, go: function (f) { go(Math.round((f - info.f0) / info.df)); }, test: function () {   // largest round-trip error over all views, in canvas pixels
       var worst = 0, n = 0; for (var y = 5; y < H; y += 17) for (var x = 5; x < W; x += 17) if (sky(x, y)) { var p = screen(V); if (p) { worst = Math.max(worst, Math.hypot(p[0] - x, p[1] - y)); n++; } } return [n, worst]; } };
+    dispatchEvent(new Event('skymap'));
   }).catch(function () { say('The maps could not be loaded.'); });
 })();

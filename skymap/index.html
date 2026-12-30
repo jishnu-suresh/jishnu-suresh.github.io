@@ -13,14 +13,14 @@
   <link rel="stylesheet" href="../styles.css">
   <style>
   .sky{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 40px;margin-top:28px;align-items:start}
-  .sky h2{font-size:22px;margin:0 0 8px}.sky small{color:var(--mut);font-size:15px}
+  .sky h2{font-size:22px;margin:0 0 8px}.sky small,#more small{color:var(--mut);font-size:15px}
   .mx{display:grid;grid-template-columns:44px minmax(0,1fr)}.ticks{position:relative;font-size:14px;color:var(--mut)}.ticks span{position:absolute;right:8px;transform:translateY(-50%)}
   #mx{position:relative;height:440px;cursor:crosshair;touch-action:none;background:0 0/100% 100%;image-rendering:pixelated;border:1px solid var(--line)}
   #cur{position:absolute;left:-1px;right:-1px;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 0 1px #000;pointer-events:none}
   .xl{grid-column:2;text-align:center;padding-top:4px}
   .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
   .bar input[type=number]{font:600 24px/1.2 var(--serif);width:6.2em;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
-  .sky button,#runs button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-width:40px;min-height:40px;padding:4px 12px;cursor:pointer}.sky button[aria-pressed=true],#runs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}.push{margin-left:auto}
+  .sky button,#runs button,#places button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-width:40px;min-height:40px;padding:4px 12px;cursor:pointer}.sky button[aria-pressed=true],#places button[aria-pressed=true],#runs button[aria-pressed=true],#places button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}.push{margin-left:auto}
   #f{width:100%;height:32px;margin:6px 0;accent-color:var(--acc)}
   .map{position:relative}#map{display:block;width:100%;aspect-ratio:2/1;touch-action:pan-y;cursor:crosshair}
   #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
@@ -29,6 +29,12 @@
   .ln{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0;font-size:15px;color:var(--mut)}.ln i{display:inline-block;width:22px;height:3px;margin-right:8px;vertical-align:middle}
   #key{display:block;width:100%;height:14px}.kt{position:relative;height:24px;font-size:14px;color:var(--mut)}.kt span{position:absolute;transform:translateX(-50%)}
   #runs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}#runs button{font-weight:600;min-width:64px;min-height:44px}.what{margin:0;font-weight:600}
+  main p{max-width:none}.intro{text-align:justify;hyphens:auto;-webkit-hyphens:auto}@media(min-width:760px){.intro{columns:2;column-gap:56px}}
+  #more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}#more h2{font-size:26px;margin:0 0 6px}#more p{margin:0 0 12px}
+  #glow{display:block;width:100%;aspect-ratio:2/1;cursor:crosshair}.gk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;font-size:14px;color:var(--mut);margin-top:14px;min-height:22px}.gk canvas{width:100%;height:14px}
+  #gmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;border:1px solid var(--line);border-radius:50%}#places{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  #spec{display:block;width:100%;height:340px;cursor:crosshair}#spec text{fill:var(--mut);font:14px "Source Sans 3",sans-serif}#spec path{fill:none;stroke-width:1.5}#spec .gr{stroke:#222836}#spec .now{stroke:#ff6b5e;stroke-width:1.5}
+  @media(max-width:860px){#more{grid-template-columns:minmax(0,1fr)}}
   .note{margin-top:36px;color:var(--mut)}
   @media(max-width:760px){.bar{gap:8px}.bar input[type=number]{width:4.9em}.sky{grid-template-columns:minmax(0,1fr)}.sky>:last-child{order:-1}#mx{height:300px}}
   </style>
@@ -38,7 +44,7 @@
 <main>
 <a class="home" href="../">Jishnu Suresh</a>
 <h1 class="pg">The sky at every frequency</h1>
-<p style="text-align:justify;hyphens:auto;-webkit-hyphens:auto">Pick an observing run, or all three combined. Each row of the picture is a map of the whole sky at one frequency. Click a row, or move the slider, to see it. Drag or zoom the map, and click a direction to keep its value while you change frequency. The colour says how strong a steady gravitational wave from that direction could be, at most, without our detectors having noticed it. The colours mean the same in every run, so you can compare them.</p>
+<p class="intro">Pick an observing run, or all three combined. Each row of the picture is a map of the whole sky at one frequency. Click a row, or move the slider, to see it. Drag or zoom the map, and click a direction to keep its value while you change frequency. The colour says how strong a steady gravitational wave from that direction could be, at most, without our detectors having noticed it. The colours mean the same in every run, so you can compare them.</p>
 <div id="runs" role="group" aria-label="Observing run"></div>
 <div class="sky">
   <div><h2>All frequencies</h2>
@@ -56,9 +62,26 @@
     <small>Upper limit on strain, 95% confidence. Yellow also covers anything higher.</small>
   </div>
 </div>
+<div id="more">
+  <div><h2>Where the search is most sensitive</h2>
+    <p>The same map, coloured to fit its own range. The brightest directions have the lowest limits. Click one to see its limits at every frequency.</p>
+    <p class="what" id="gname"></p>
+    <div class="map"><canvas id="glow" width="800" height="400" role="img" aria-label="Sky map in which the most sensitive directions are brightest"></canvas><div id="gmsg" hidden>No map at this frequency.</div></div>
+    <div class="gk"><span id="glo"></span><canvas id="gkey" width="400" height="1" aria-hidden="true"></canvas><span id="ghi"></span></div>
+    <small>Equatorial, with 12h in the middle. Smoothed slightly. The colours can't be compared between maps.</small>
+  </div>
+  <div><h2>One direction at every frequency</h2>
+    <p>The limits of each run for the direction you select. The red line is the frequency of the map. Click the chart to change it.</p>
+    <div id="places" role="group" aria-label="Direction"></div>
+    <p class="what" id="where" aria-live="polite"></p>
+    <svg id="spec" role="img" aria-label="Upper limits on strain against frequency, one line for each run"></svg>
+    <small>Upper limit on strain: the median in narrow steps of frequency. Gaps are frequencies left out because of detector noise.</small>
+  </div>
+</div>
 <p class="note">O1, O2 and O3 maps: LIGO Hanford and Livingston data from each run. Combined map: LIGO-Virgo-KAGRA Collaboration, first three observing runs, <a href="https://dcc.ligo.org/LIGO-G2102029/public">LIGO-G2102029</a>. Paper: <a href="https://doi.org/10.1103/PhysRevD.105.122001">Phys. Rev. D 105 (2022) 122001</a>.</p>
 </main>
 <footer>&copy; Jishnu Suresh</footer>
-<script src="skymap.js?v=2"></script>
+<script src="skymap.js?v=3"></script>
+<script src="glow.js?v=1"></script>
 </body>
 </html>
