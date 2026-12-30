@@ -185,7 +185,7 @@
     </li>
   </ul>
 <h2>Teaching tools</h2>
-<ul class="codes"><li class="code-item"><img src="bee_logo.png" class="code-logo" alt="BEE logo"><div><strong>BEE: Build, Edit, Evaluate</strong> &mdash; An app I develop for teachers. It makes formatted exam papers from typed questions, photos, maths, science and graphs, and runs on the teacher's own computer. Want to try it? Ask Jishnu.</div></li>
+<ul class="codes"><li class="code-item"><img src="bee_logo.png" class="code-logo" alt="BEE logo"><div><strong>BEE: Build, Edit, Evaluate</strong> &mdash; An app I develop for teachers. It makes formatted exam papers from typed questions, photos, maths, science and graphs, and runs on the teacher's own computer. Have a look: <a class="fig" href="bee_editor.jpg">the exam editor</a> and <a class="fig" href="bee_calculator.jpg">the graphing calculator</a>. Want to try it? Ask Jishnu.</div></li>
 </ul></section>
 <section data-t="publications"><h2>Publications and preprints</h2>
 <p>My most recent papers. The full list is on <a href="https://inspirehep.net/authors/1670777">INSPIRE</a> and <a href="https://orcid.org/0000-0003-2389-6666">ORCID</a>.</p>
@@ -271,7 +271,7 @@
   document.querySelectorAll('.fig').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey) return;
-      e.preventDefault(); img.src = a.getAttribute('href'); img.alt = a.querySelector('img').alt; big.showModal();
+      e.preventDefault(); img.src = a.getAttribute('href'); img.alt = (a.querySelector('img') || {}).alt || a.textContent; big.showModal();
     });
   });
   big.addEventListener('click', function () { big.close(); });
