@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Move through frequency and see the upper-limit map of the gravitational-wave sky at each one. Data from the first three LIGO-Virgo observing runs.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <title>The sky at every frequency · Jishnu Suresh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+  .sky{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 40px;margin-top:28px;align-items:start}
+  .sky h2{font-size:22px;margin:0 0 8px}.sky small{color:var(--mut);font-size:15px}
+  .mx{display:grid;grid-template-columns:44px minmax(0,1fr)}.ticks{position:relative;font-size:14px;color:var(--mut)}.ticks span{position:absolute;right:8px;transform:translateY(-50%)}
+  #mx{position:relative;height:440px;cursor:crosshair;touch-action:none;background:url(matrix.png) 0 0/100% 100%;image-rendering:pixelated;border:1px solid var(--line)}
+  #cur{position:absolute;left:-1px;right:-1px;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 0 1px #000;pointer-events:none}
+  .xl{grid-column:2;text-align:center;padding-top:4px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .bar input[type=number]{font:600 24px/1.2 var(--serif);width:6.2em;background:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+  .sky button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:6px;min-width:40px;min-height:40px;padding:4px 12px;cursor:pointer}.sky button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}.push{margin-left:auto}
+  #f{width:100%;height:32px;margin:6px 0;accent-color:var(--acc)}
+  .map{position:relative}#map{display:block;width:100%;aspect-ratio:2/1;touch-action:pan-y;cursor:crosshair}
+  #msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+  #at,#sel{min-height:1.6em;margin:0;font-variant-numeric:tabular-nums}#sel{margin-bottom:10px}
+  .view{margin:4px 0 12px}.view select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;min-height:40px;padding:4px 8px}
+  .ln{display:flex;flex-wrap:wrap;gap:2px 20px;margin:8px 0;font-size:15px;color:var(--mut)}.ln i{display:inline-block;width:22px;height:3px;margin-right:8px;vertical-align:middle}
+  #key{display:block;width:100%;height:14px}.kt{position:relative;height:24px;font-size:14px;color:var(--mut)}.kt span{position:absolute;transform:translateX(-50%)}
+  .note{margin-top:36px;color:var(--mut)}
+  @media(max-width:760px){.bar{gap:8px}.bar input[type=number]{width:4.9em}.sky{grid-template-columns:minmax(0,1fr)}.sky>:last-child{order:-1}#mx{height:300px}}
+  </style>
+</head>
+<body>
+<main>
+<a class="home" href="../">Jishnu Suresh</a>
+<h1 class="pg">The sky at every frequency</h1>
+<p>Each row of the picture is a map of the whole sky at one frequency. Click a row, or move the slider, to see it. Drag or zoom the map, and click a direction to keep its value while you change frequency. The colour says how strong a steady gravitational wave from that direction could be, at most, without our detectors having noticed it.</p>
+<div class="sky">
+  <div><h2>All frequencies</h2>
+    <div class="mx"><div class="ticks" id="ticks"></div><div id="mx"><div id="cur"></div></div><small class="xl">Sky pixel, 0 to 3071 (frequency in Hz upwards)</small></div>
+  </div>
+  <div>
+    <div class="bar"><button id="prev" aria-label="Previous frequency">&#8249;</button><input id="num" type="number" aria-label="Frequency in Hz"><span>Hz</span><button id="next" aria-label="Next frequency">&#8250;</button></div>
+    <input id="f" type="range" min="0" max="4000" aria-label="Frequency">
+    <div class="bar view"><select id="proj" aria-label="Projection"><option value="mollweide">Mollweide</option><option value="hammer">Hammer</option><option value="orthographic">Orthographic (globe)</option><option value="gnomonic">Gnomonic</option><option value="equirectangular">Equirectangular</option></select><select id="coord" aria-label="Coordinates"><option value="equatorial">Equatorial</option><option value="galactic">Galactic</option></select><span class="push"><button id="out" aria-label="Zoom out">&minus;</button> <button id="in" aria-label="Zoom in">+</button> <button id="reset">Reset</button></span></div>
+    <div class="map"><canvas id="map" tabindex="0" role="img" aria-label="Sky map of upper limits. Arrow keys turn or move it."></canvas><div id="msg" hidden></div></div>
+    <p class="ln"><span><i style="background:#ff6b5e"></i>Celestial equator</span><span><i style="background:#8ec5ff"></i>Galactic plane</span></p>
+    <p id="at"></p><p id="sel" aria-live="polite"></p>
+    <canvas id="key" width="400" height="1" aria-hidden="true"></canvas><div class="kt" id="kt"></div>
+    <small>Upper limit on strain, 95% confidence. Yellow also covers anything higher.</small>
+  </div>
+</div>
+<p class="note">Data: LIGO-Virgo-KAGRA Collaboration, first three observing runs, <a href="https://dcc.ligo.org/LIGO-G2102029/public">LIGO-G2102029</a>. Paper: <a href="https://doi.org/10.1103/PhysRevD.105.122001">Phys. Rev. D 105 (2022) 122001</a>.</p>
+</main>
+<footer>&copy; Jishnu Suresh</footer>
+<script src="skymap.js"></script>
+</body>
+</html>
