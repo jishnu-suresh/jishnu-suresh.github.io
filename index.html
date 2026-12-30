@@ -286,6 +286,37 @@
 </script>
 
 <script>
+/* Header photo: a little brighter by day, darker at night, by the visitor's own clock */
+(function () {
+  var o = document.querySelector('.obs');
+  function set() { var d = new Date(), h = d.getHours() + d.getMinutes() / 60; o.style.setProperty('--day', ((1 + Math.cos((h - 13) / 12 * Math.PI)) / 2).toFixed(3)); }
+  set(); setInterval(set, 6e5);
+})();
+/* "Cite" buttons: copy the BibTeX entry from INSPIRE-HEP */
+function citeButtons() {
+  document.querySelectorAll('#pubs-list li, .highlight-item').forEach(function (li) {
+    if (li.querySelector('.cite')) return;
+    var a = li.querySelector('a[href*="/literature/"], a[href*="doi.org/"]'); if (!a) return;
+    var id = a.href.replace('https://doi.org/', 'doi/').replace('https://inspirehep.net/', '');
+    var b = document.createElement('button'), mt = li.querySelector('.mt'), sum = li.querySelector('.hl-summary');
+    b.type = 'button'; b.className = 'cite'; b.textContent = 'Cite'; b.title = 'Copy BibTeX'; b.setAttribute('aria-live', 'polite');
+    if (mt) mt.append(' \u00b7 ', b); else sum.before(b);
+    b.addEventListener('click', function () {
+      var box = li.querySelector('.bib'); if (box) { box.remove(); return; }
+      var text = fetch('https://inspirehep.net/api/' + id + '?format=bibtex').then(function (r) { if (!r.ok) throw r.status; return r.text(); });
+      function say(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Cite'; }, 2500); }
+      var copied;   // Safari only allows copying if it starts within the click
+      try { copied = navigator.clipboard.write([new ClipboardItem({ 'text/plain': text.then(function (t) { return new Blob([t], { type: 'text/plain' }); }) })]); } catch (e) { copied = Promise.reject(e); }
+      copied.then(function () { say('BibTeX copied'); }, function () {
+        text.then(function (t) { box = document.createElement('pre'); box.className = 'bib'; box.textContent = t.trim(); (mt || b).after(box); }, function () { say('Not available right now'); });
+      });
+    });
+  });
+}
+citeButtons();
+</script>
+
+<script>
 /* Live publications and recent citations from INSPIRE-HEP. If it can't be reached, the lists in the page stay. */
 (function () {
   var BASE = 'https://inspirehep.net/api/literature?sort=mostrecent';
@@ -332,6 +363,7 @@
   get('&size=8' + FIELDS + ',authors.full_name&q=a%20Jishnu.Suresh.1%20and%20ac%201-%3E10').then(function (hits) {
     if (!hits.length) return;
     fill('pubs-list', hits);
+    citeButtons();
     // News: the newest three of these papers and the hand-written items (<li data-date="YYYY-MM-DD">)
     var news = document.getElementById('news-list');
     var items = [].slice.call(news.querySelectorAll('[data-date]')).concat(hits.slice(0, 3).map(function (h) {
