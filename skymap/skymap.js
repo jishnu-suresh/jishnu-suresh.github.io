@@ -1,11 +1,12 @@
-/* Sky map explorer. data/N.bin holds info.rows frequency bins x 3072 HEALPix pixels (nside 16, ring order, phi = RA),
-   one byte each, zlib-compressed: 0 = no data, 1..info.lev = equal log steps from info.lo to info.hi. Made by build.py from LIGO-G2102029. */
+/* Sky map explorer. data/runs.json lists the runs and the shared colour range. Each run's folder holds N.bin: "rows" frequency bins x 3072
+   HEALPix pixels (nside 16, ring order, phi = RA), one byte each, zlib-compressed: 0 = no data, 1..lev = equal log steps from the run's lo to hi.
+   The combined map (run "all") is made from LIGO-G2102029 and lies directly in data/. */
 (function () {
   var $ = function (i) { return document.getElementById(i); }, NP = 3072, NS = 16, PI = Math.PI;
   var VIR = '440154470d6048186a482374472e7c4538824241863e4a893a548c365d8d32658e2e6d8e2b758e287d8e25848e228c8d1f948c1e9c8920a38625ab822eb37c3aba7648c16e58c7656ccd5a7fd34e93d741a8db34c0df25d5e21aeae51afde725'.match(/../g).map(function (h) { return parseInt(h, 16); });   // matplotlib viridis, 32 steps
   function viridis(t) { t = Math.max(0, Math.min(1, t)) * 31; var i = Math.min(30, Math.floor(t)), g = t - i; return [0, 1, 2].map(function (k) { return Math.round(VIR[i * 3 + k] * (1 - g) + VIR[i * 3 + 3 + k] * g); }); }
-  var TAB = [];   // colour of each level; levels above info.top (0.1% of the data) share the last one
-  var info, bin, row = null, pix, base, W, H, cache = {};
+  var TAB = [];   // colour of each level of this run; the highest 0.1% of all values share the last one
+  var all, info, want = 200, bin, row = null, pix, base, W, H, cache = {};
   var proj = 'mollweide', gal = false, lon0 = PI, lat0 = 0, zoom = 1, px = 0, py = 0, hover = -1, picked = -1;   // the view
   var map = $('map'), ctx = map.getContext('2d'), V = new Float64Array(3);
 
@@ -141,37 +142,52 @@
   function toBin(t) { return Math.round(info.f0 * (Math.pow(freq(info.n - 1) / info.f0, t) - 1) / info.df); }
   function gap(i) { for (var g = 0; g < info.gaps.length; g++) if (i >= info.gaps[g][0] && i < info.gaps[g][1]) return info.gaps[g]; return null; }
 
-  function chunk(c) {
-    if (!cache[c]) { cache[c] = fetch('data/' + c + '.bin').then(function (r) { if (!r.ok) throw r.status; return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }).then(function (a) { return new Uint8Array(a); }); cache[c].catch(function () { delete cache[c]; }); }
+  function chunk(path, n) {
+    var c = path + '/' + n;
+    if (!cache[c]) { cache[c] = fetch(c + '.bin').then(function (r) { if (!r.ok) throw r.status; return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(); }).then(function (a) { return new Uint8Array(a); }); cache[c].catch(function () { delete cache[c]; }); }
     return cache[c];
   }
   function say(t) { $('msg').hidden = !t; $('msg').textContent = t || ''; map.style.opacity = t ? .15 : 1; }
   var timer;
   function go(i, from) {
     bin = i = Math.max(0, Math.min(info.n - 1, i));
-    var f = freq(i), g = gap(i);
+    var f = freq(i), g = gap(i), me = info;
+    if (from !== 'run') want = f;
     if (from !== 'num') $('num').value = f.toFixed(info.df < .1 ? 3 : 2);
     if (from !== 'f') $('f').value = Math.round(4000 * frac(i));
     $('f').setAttribute('aria-valuetext', f.toFixed(2) + ' Hz');
-    $('cur').style.top = 100 * (1 - frac(i)) + '%'; 
+    $('cur').style.top = 100 * (1 - frac(i)) + '%';
+    $('what').textContent = info.name + ' at ' + f.toFixed(info.df < .1 ? 3 : 2) + ' Hz';
     clearTimeout(timer);
     if (g) { row = new Uint8Array(NP); draw(); say('No map here: ' + (g[1] - g[0] > 1 ? freq(g[0]).toFixed(1) + ' to ' + freq(g[1] - 1).toFixed(1) + ' Hz was' : 'this frequency was') + ' left out because of detector noise.'); return; }
     var c = Math.floor(i / info.rows);
     timer = setTimeout(function () {   // wait a moment while the slider is moving
-      chunk(c).then(function (a) { if (bin !== i) return; var k = (i % info.rows) * NP; row = a.subarray(k, k + NP); say(''); draw(); try { history.replaceState(null, '', '#' + f.toFixed(5).replace(/\.?0+$/, '')); } catch (e) {} },
-        function () { if (bin === i) say('This map could not be loaded. Try again in a moment.'); });
-    }, cache[c] ? 0 : 60);
+      chunk(me.path, c).then(function (a) { if (bin !== i || info !== me) return; var k = (i % info.rows) * NP; row = a.subarray(k, k + NP); say(''); draw(); try { history.replaceState(null, '', '#' + me.run + '-' + f.toFixed(5).replace(/\.?0+$/, '')); } catch (e) {} },
+        function () { if (bin === i && info === me) say('This map could not be loaded. Try again in a moment.'); });
+    }, cache[me.path + '/' + c] ? 0 : 60);
   }
   function step(d) { var i = bin + d, g; while ((g = gap(i))) i = d > 0 ? g[1] : g[0] - 1; if (i >= 0 && i < info.n) go(i); }
 
-  fetch('data/info.json').then(function (r) { return r.json(); }).then(function (o) {
-    info = o; for (var l = 0; l < o.lev; l++) TAB.push(viridis(l / (o.top - 1)));
+  function use(name) {   // switch run, staying at the same frequency
+    info = all.runs.filter(function (r) { return r.run === name; })[0] || all.runs[all.runs.length - 1];
+    TAB = []; for (var l = 1; l <= info.lev; l++) TAB.push(viridis(Math.log(strain(l) / all.lo) / Math.log(all.top / all.lo)));
+    row = null;
+    [].forEach.call($('runs').children, function (b) { b.setAttribute('aria-pressed', b.textContent === info.name); });
+    $('mx').style.backgroundImage = 'url(' + (info.run === 'all' ? '' : info.path + '/') + 'matrix.png)';
+    $('num').min = info.f0; $('num').max = freq(info.n - 1); $('num').step = 'any';
+    $('ticks').textContent = '';
+    [20, 50, 100, 200, 500, 1000].forEach(function (f) { if (f < info.f0 || f > freq(info.n - 1)) return; var s = document.createElement('span'); s.textContent = f; s.style.top = 100 * (1 - frac((f - info.f0) / info.df)) + '%'; $('ticks').append(s); });
+    go(Math.round((want - info.f0) / info.df), 'run');
+  }
+
+  fetch('data/runs.json').then(function (r) { return r.json(); }).then(function (o) {
+    all = o;
+    all.runs.forEach(function (r) { var b = document.createElement('button'); b.textContent = r.name; b.addEventListener('click', function () { use(r.run); }); $('runs').append(b); });
     layout();
-    var n = $('num'); n.min = info.f0; n.max = freq(info.n - 1); n.step = 'any';
-    [20, 50, 100, 200, 500, 1000].forEach(function (f) { var s = document.createElement('span'); s.textContent = f; s.style.top = 100 * (1 - frac((f - info.f0) / info.df)) + '%'; $('ticks').append(s); });
+    var n = $('num');
     var k = $('key').getContext('2d'); for (var q = 0; q < 400; q++) { k.fillStyle = 'rgb(' + viridis(q / 399) + ')'; k.fillRect(q, 0, 1, 1); }
-    var top = info.lo * Math.pow(info.hi / info.lo, info.top / info.lev);
-    for (var e = Math.ceil(Math.log10(info.lo)); e <= Math.log10(top); e++) { var s = document.createElement('span'); s.textContent = sci(Math.pow(10, e) * 1.0000001).replace('1.0 × ', ''); s.style.left = 100 * (e - Math.log10(info.lo)) / Math.log10(top / info.lo) + '%'; $('kt').append(s); }
+    var top = o.top;
+    for (var e = Math.ceil(Math.log10(o.lo)); e <= Math.log10(top); e++) { var s = document.createElement('span'); s.textContent = sci(Math.pow(10, e) * 1.0000001).replace('1.0 × ', ''); s.style.left = 100 * (e - Math.log10(o.lo)) / Math.log10(top / o.lo) + '%'; $('kt').append(s); }
 
     $('f').addEventListener('input', function () { go(toBin(this.value / 4000), 'f'); });
     n.addEventListener('change', function () { if (n.value) go(Math.round((n.value - info.f0) / info.df)); });
@@ -223,7 +239,8 @@
     $('coord').addEventListener('change', function () { gal = this.value === 'galactic'; reset(); });
     proj = $('proj').value; gal = $('coord').value === 'galactic'; reset();
     addEventListener('resize', layout);
-    var h = parseFloat(location.hash.slice(1)); go(Math.round(((h || 200) - info.f0) / info.df));
+    var h = location.hash.slice(1).split('-'); if (h.length < 2) h = ['all', h[0]];   // older links hold only a frequency
+    want = parseFloat(h[1]) || 200.125; use(h[0]);
     window.skymap = { ang2pix: ang2pix, test: function () {   // largest round-trip error over all views, in canvas pixels
       var worst = 0, n = 0; for (var y = 5; y < H; y += 17) for (var x = 5; x < W; x += 17) if (sky(x, y)) { var p = screen(V); if (p) { worst = Math.max(worst, Math.hypot(p[0] - x, p[1] - y)); n++; } } return [n, worst]; } };
   }).catch(function () { say('The maps could not be loaded.'); });
