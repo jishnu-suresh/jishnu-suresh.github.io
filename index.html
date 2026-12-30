@@ -52,7 +52,8 @@
 <p>During my Ph.D. I worked on alternative theories of gravity and the thermodynamics of black holes.</p>
 </div>
 <aside><h2>News</h2>
-<ol class="news" id="news-list"><li><span>Jul 2026</span><div>New paper: <a href="https://inspirehep.net/literature/3186846">Can machine learning improve the detectability and disentanglement of the gravitational-wave background?</a></div></li>
+<ol class="news" id="news-list"><li data-date="2026-12-19"><span>Dec 2026</span><div>New paper: <a href="https://inspirehep.net/literature/3246318">Directional search for persistent gravitational waves</a> (LIGO-Virgo-KAGRA)</div></li>
+<li><span>Jul 2026</span><div>New paper: <a href="https://inspirehep.net/literature/3186846">Can machine learning improve the detectability and disentanglement of the gravitational-wave background?</a></div></li>
 <li><span>Jun 2026</span><div>New paper: <a href="https://inspirehep.net/literature/3171013">Detector orientation matters: Consequences for gravitational-wave background detectability</a></div></li></ol>
 </aside>
 </div>
@@ -331,12 +332,17 @@
   get('&size=8' + FIELDS + ',authors.full_name&q=a%20Jishnu.Suresh.1%20and%20ac%201-%3E10').then(function (hits) {
     if (!hits.length) return;
     fill('pubs-list', hits);
-    document.getElementById('news-list').replaceChildren.apply(document.getElementById('news-list'), hits.slice(0, 2).map(function (h) {
+    // News: the newest three of these papers and the hand-written items (<li data-date="YYYY-MM-DD">)
+    var news = document.getElementById('news-list');
+    var items = [].slice.call(news.querySelectorAll('[data-date]')).concat(hits.slice(0, 3).map(function (h) {
       var m = h.metadata, li = el('li'), d = el('div'), t = (m.earliest_date || '').split('-');
       d.append('New paper: ', link('https://inspirehep.net/literature/' + m.control_number, m.titles[0].title));
+      li.dataset.date = m.earliest_date || '';
       li.append(el('span', '', (t[1] ? 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[t[1] - 1] + ' ' : '') + t[0]), d);
       return li;
     }));
+    items.sort(function (a, b) { return b.dataset.date.localeCompare(a.dataset.date); });
+    news.replaceChildren.apply(news, items.slice(0, 3));
     // Recent citations to these papers, excluding self-citations
     var cq = '(' + hits.slice(0, 6).map(function (h) { return 'refersto%3Arecid%3A' + h.metadata.control_number; }).join('%20or%20') + ')%20and%20not%20a%20Jishnu.Suresh.1';
     return get('&size=5' + FIELDS + '&q=' + cq).then(function (c) { if (c.length) fill('cites-list', c); });
