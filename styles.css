@@ -10,7 +10,7 @@ h1{font:600 clamp(40px,6vw,56px)/1.05 var(--serif);margin:14px 0 0}.pg{color:var
 .links{display:flex;flex-wrap:wrap;gap:4px 20px}.links a{color:inherit;display:flex;align-items:center;gap:7px;min-height:36px;font-size:16px}.links svg{width:19px}
 nav div{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;padding:14px 0 11px;color:var(--mut);font-weight:600;border-bottom:3px solid transparent}nav a:hover{color:var(--ink);text-decoration:none}nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
-main{padding-block:20px 64px;min-height:60vh}h2{font:600 28px/1.2 var(--serif);color:var(--head);margin:32px 0 12px}p{max-width:68ch}
+main{padding-block:20px 64px;min-height:60vh}h2{font:600 28px/1.2 var(--serif);color:var(--head);margin:32px 0 12px}
 .two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:56px}
 .plist{list-style:none;margin:0;padding:0}.plist li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
 .plist p{margin:3px 0 0;color:var(--mut);font-size:16px}.plist .yr{color:var(--mut);font-variant-numeric:tabular-nums}.pt{font-weight:600;line-height:1.4;display:block}
@@ -44,7 +44,7 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 /* Header photo by the visitor's clock: --day goes from 0 (1 am) to 1 (1 pm) */
 .obs{--day:0}.obs img{filter:brightness(calc(.85 + .6*var(--day)))}.stars{opacity:calc(1 - .45*var(--day))}.obs .cap{position:absolute;left:14px;bottom:10px;margin:0;font-size:14px;line-height:1.3;color:#a4aab8}
 .cite{font:inherit;color:var(--acc);background:none;border:0;padding:6px 4px;margin:-6px 0;cursor:pointer}.cite:hover{text-decoration:underline}.bib{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.45;border-left:2px solid var(--line);padding-left:14px;margin:10px 0}
-#simple[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}#easy{max-width:68ch}#easy dt{font:600 20px/1.3 var(--serif);color:var(--head);margin-top:18px}#easy dd{margin:4px 0 0}[hidden]{display:none!important}
+#simple[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}#easy{columns:2;column-gap:56px}#easy div{break-inside:avoid;padding-bottom:18px}#easy dt{font:600 20px/1.3 var(--serif);color:var(--head)}#easy dd{margin:4px 0 0}[hidden]{display:none!important}
 /* Map of papers (papers.js) */
 .netw{--gw:light-dark(#2f6fe0,#4c8dff);--bh:light-dark(#c2570c,#d9772b);position:relative;--w:min(100vw - 48px,1800px);width:var(--w);margin-inline:calc((100% - var(--w))/2);}
 #net{position:relative}#net svg{display:block;width:100%;height:660px}
@@ -62,3 +62,7 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 .key{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;max-width:none;margin:10px 0 0;color:var(--mut);font-size:16px}.key span{padding-left:21px}.key i{display:inline-block;width:12px;height:12px;margin:0 9px 0 -21px;border-radius:50%;background:var(--gw);vertical-align:-1px}.key .old{background:var(--bh)}.key .ring{background:none;border:2px solid var(--gw)}
 .netl{margin:12px 0 0}.netl summary{cursor:pointer;color:var(--acc);padding:10px 0}#net-list{columns:2;column-gap:48px}#net-list h3{margin:22px 0 4px;break-after:avoid}#net-list div:first-child h3{margin-top:6px}#net-list li{padding:8px 0;break-inside:avoid;line-height:1.4}#net-list p{margin:2px 0 0;color:var(--mut);font-size:15px}
 @media(max-width:860px){#net-info{position:relative;width:auto;margin-top:16px;max-height:none}.key{justify-content:flex-start}#net-list{columns:1}}
+/* Use the whole page width: text in two columns, collapsing to one on phones */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}.jobs li>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:0 24px}.jobs li p{margin:0}
+@media(max-width:760px){.cols,.jobs li>div{grid-template-columns:minmax(0,1fr)}#easy{columns:1}}
+.cols>p,.cols>div>p:first-child{margin-top:0}@media(max-width:760px){.cols>p+p{margin-top:0}}
