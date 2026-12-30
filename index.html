@@ -87,6 +87,15 @@
   <p>During my Ph.D., I worked on various aspects of alternative theories of gravity, exploring the thermodynamic properties of black hole solutions through the lens of Geometrothermodynamics, a formalism based on concepts from differential geometry. In the past, I also examined different dark energy models and methods to characterize them.</p>
 
   <h2>Research interests</h2>
+  <p><button id="simple" type="button" aria-pressed="false" aria-controls="easy">Explain it simply</button></p>
+  <dl id="easy" hidden>
+    <dt>Gravitational-wave background</dt><dd>Many distant events send out ripples in space, too faint to pick out one by one. Together they make a constant hum, and I look for that hum.</dd>
+    <dt>Continuous waves</dt><dd>A spinning neutron star that isn't perfectly round should send out one steady, very faint note. We listen for it over months of data.</dd>
+    <dt>Quasinormal modes</dt><dd>A disturbed black hole rings like a bell, and the sound fades quickly. The tone tells us about the black hole.</dd>
+    <dt>Modified gravity</dt><dd>Einstein's theory has passed every test so far, but it may not be the full story. I studied what black holes would look like if gravity worked a little differently.</dd>
+    <dt>Black hole thermodynamics</dt><dd>Black holes have a temperature and an entropy, much like a hot cup of tea. That lets us study them with the physics of heat.</dd>
+    <dt>Geometrothermodynamics</dt><dd>This turns the physics of heat into the shape of a surface. Where the surface bends sharply, the black hole may be changing state, a bit like water starting to boil.</dd>
+  </dl>
   <ul class="interests">
     <li><strong>Gravitational Waves (GW)</strong>
       <ul>
@@ -285,6 +294,15 @@
 })();
 </script>
 
+<script>
+/* "Explain it simply": swaps the list of interests for plain-language versions */
+document.getElementById('simple').addEventListener('click', function () {
+  var on = this.getAttribute('aria-pressed') !== 'true';
+  this.setAttribute('aria-pressed', on);
+  document.getElementById('easy').hidden = !on;
+  document.querySelector('.interests').hidden = on;
+});
+</script>
 <script>
 /* Header photo: a little brighter by day, darker at night, by the visitor's own clock */
 (function () {
