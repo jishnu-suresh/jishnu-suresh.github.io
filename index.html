@@ -197,7 +197,12 @@
 <h2>Teaching tools</h2>
 <ul class="codes"><li class="code-item"><img src="bee_logo.png" class="code-logo" alt="BEE logo"><div><strong>BEE: Build, Edit, Evaluate</strong> &mdash; An app I develop for teachers. It makes formatted exam papers from typed questions, photos, maths, science and graphs, and runs on the teacher's own computer. Have a look: <a class="fig" href="bee_editor.jpg">the exam editor</a> and <a class="fig" href="bee_calculator.jpg">the graphing calculator</a>. Want to try it? Ask Jishnu.</div></li>
 </ul></section>
-<section data-t="publications"><h2>Publications and preprints</h2>
+<section data-t="publications"><h2>Papers by topic</h2>
+<div class="netw"><div id="net"><svg role="group" aria-label="Network of my papers and their topics"></svg><div class="tip" hidden></div></div>
+<p class="key"><span><i></i>Gravitational waves</span> <span><i class="old"></i>M.Sc. and Ph.D.: black holes, gravity, dark energy</span> <span><i class="ring"></i>Collaboration paper I worked on</span></p>
+<div id="net-info" aria-live="polite"><p>Large cells are topics and small dots are papers. Thick branches lead from a wide topic to narrower ones. Choose any of them to read more.</p></div></div>
+<details class="netl"><summary>The same papers as a list</summary><div id="net-list"></div></details>
+<h2>Publications and preprints</h2>
 <p>My most recent papers. The full list is on <a href="https://inspirehep.net/authors/1670777">INSPIRE</a> and <a href="https://orcid.org/0000-0003-2389-6666">ORCID</a>.</p>
 <ol class="plist" id="pubs-list"><li><span class="yr">2026</span><div><a class="pt" href="https://inspirehep.net/literature/3186846">Can machine learning improve the detectability and disentanglement of the gravitational-wave background?</a><p>H. Einsle, M. A. Bizouard, T. Regimbau, M. Sakellariadou, <strong>J. Suresh</strong></p>
 <p class="mt">Preprint · <a href="https://arxiv.org/abs/2608.00281">arXiv:2608.00281</a></p>
@@ -334,6 +339,7 @@ function citeButtons() {
 citeButtons();
 </script>
 
+<script src="papers.js"></script>
 <script>
 /* Live publications and recent citations from INSPIRE-HEP. If it can't be reached, the lists in the page stay. */
 (function () {
@@ -382,6 +388,11 @@ citeButtons();
     if (!hits.length) return;
     fill('pubs-list', hits);
     citeButtons();
+    addPapers(hits.map(function (h) {   // the map of papers, in papers.js
+      var m = h.metadata, li = item(m), ax = (m.arxiv_eprints || [])[0];
+      return { y: +li.querySelector('.yr').textContent, t: m.titles[0].title, a: li.querySelector('p').textContent, j: li.querySelector('.mt').firstChild.textContent,
+        u: 'https://inspirehep.net/literature/' + m.control_number, x: ax && ax.value };
+    }));
     // News: the newest three of these papers and the hand-written items (<li data-date="YYYY-MM-DD">)
     var news = document.getElementById('news-list');
     var items = [].slice.call(news.querySelectorAll('[data-date]')).concat(hits.slice(0, 3).map(function (h) {
