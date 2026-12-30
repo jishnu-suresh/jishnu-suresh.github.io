@@ -27,6 +27,7 @@
   .intro figure{margin:0;text-align:center}#fold{display:block;width:100%;height:300px}.intro small{color:var(--mut);font-size:15px;margin-left:12px}
   .intro button,.sw{font:inherit;color:inherit;min-height:40px}.intro button{background:none;border:1px solid var(--line);border-radius:6px;min-width:84px;padding:4px 12px;cursor:pointer}
   .sw{display:flex;align-items:center;gap:10px;cursor:pointer}.sw input{appearance:none;flex:none;position:relative;width:42px;height:24px;margin:0;border-radius:12px;background:var(--line);cursor:pointer}.sw input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}.sw input:checked{background:var(--acc)}.sw input:checked::after{left:21px}
+  .gifs{margin:0;line-height:2.2}.gifs span{display:inline-block;width:5.5em;color:var(--mut)}.gifs a{display:inline-block;padding:0 14px 0 0}
   .note{margin-top:32px;color:var(--mut)}
   @media(max-width:860px){.intro{grid-template-columns:minmax(0,1fr)}.more{grid-template-columns:minmax(0,1fr)}.plot{height:320px}}
   </style>
@@ -50,6 +51,8 @@
     <div><h2>The runs compared</h2><div class="leg" id="leg"></div><canvas class="plot" id="spec" role="img" aria-label="Median spectrum of each run over the sidereal day"></canvas></div>
   </div>
 </div>
+<h2>GIFs for your slides</h2>
+<p class="gifs"><span>On white</span><a href="gif/folded-O1-white.gif" download>O1</a> <a href="gif/folded-O2-white.gif" download>O2</a> <a href="gif/folded-O3-white.gif" download>O3</a> <a href="gif/folding-white.gif" download>Folding</a><br><span>On dark</span><a href="gif/folded-O1-dark.gif" download>O1</a> <a href="gif/folded-O2-dark.gif" download>O2</a> <a href="gif/folded-O3-dark.gif" download>O3</a> <a href="gif/folding-dark.gif" download>Folding</a></p>
 <p class="note" id="note"></p>
 </main>
 <footer>&copy; Jishnu Suresh</footer>
