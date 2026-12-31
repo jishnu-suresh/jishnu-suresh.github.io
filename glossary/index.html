@@ -41,7 +41,7 @@
   </style>
 </head>
 <body>
-<nav aria-label="Main navigation"><div><a href="../#about">About</a><a href="../#research">Research</a><a href="../skymap/">Sky maps</a><a href="../folded/">Folded data</a><a href="../#codes">Codes and data</a><a href="../#publications">Publications</a><a href="../#contact">Contact</a></div></nav>
+<nav aria-label="Main navigation"><div><a href="../#about">About</a><a href="../#research">Research</a><a href="../skymap/">Sky maps</a><a href="../folded/">Folded data</a><a href="./" aria-current="page">Glossary</a><a href="../#codes">Codes and data</a><a href="../#publications">Publications</a><a href="../#contact">Contact</a></div></nav>
 <main>
 <a class="home" href="../">Home</a>
 <h1 class="pg">Glossary</h1>
@@ -216,6 +216,7 @@ const hash=()=>{const id=location.hash.slice(1);if(st[id]&&!document.getElementB
 window.netFind=hits=>{box.classList.toggle('find',!!hits);ids.forEach(k=>[st[k].b,st[k].body,st[k].glow].forEach(e=>e.classList.toggle('hit',!!hits&&hits.has(k))))};
 })();
 
+{const n=document.querySelector('nav div'),c=n.querySelector('[aria-current]');n.scrollLeft=c.offsetLeft-(n.clientWidth-c.offsetWidth)/2}   // on a phone, bring this tab into view
 {const q=document.getElementById('find'),none=document.getElementById('none'),secs=[...document.querySelectorAll('main section')];
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const all=secs.map(s=>[s,[...s.querySelectorAll('dl>div')].map(d=>[d,plain(d.querySelector('dt').textContent+' '+[...d.querySelector('dd').childNodes].filter(n=>n.className!='src').map(n=>n.textContent).join(''))])]);
