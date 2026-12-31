@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Glossary · Jishnu Suresh</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The ideas behind my research in simple words, from black holes to the gravitational-wave background.">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+  html{scroll-padding-top:80px}
+  .jump{display:flex;flex-wrap:wrap;gap:0 24px;margin:12px 0 0}.jump a{display:flex;align-items:center;min-height:40px}
+  #find{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 14px;width:min(100%,340px);margin-top:16px}
+  main section{margin-top:48px;padding-top:4px;border-top:1px solid var(--line)}main section h2{margin:24px 0 20px}
+  main dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px;margin:0}
+  main dt{font:600 21px/1.3 var(--serif);color:var(--head)}main dd{margin:4px 0 0}main dd sup,main dt sub,main dd sub{line-height:0}
+  main dl>div:target dt{color:var(--acc)}.src{display:block;margin-top:8px;color:var(--mut);font-size:15px}
+  .pvw{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 24px;background:#ffe27a;color:#222;font-size:15px}.pvw button{font:inherit;min-height:40px;padding:4px 14px;border:1px solid #222;border-radius:6px;background:none;color:#222;cursor:pointer}
+  .nerve{--gw:light-dark(#2f6fe0,#4c8dff);--bh:light-dark(#c2570c,#d9772b);position:relative;--w:min(100vw - 48px,1400px);width:var(--w);margin:20px 0 0 calc((100% - var(--w))/2)}
+#nerve{position:relative}#nerve svg{position:absolute;inset:0;width:100%;height:100%}
+#nerve svg .branch{fill:var(--gw);opacity:.32;transition:opacity .2s}#nerve svg .old{fill:var(--bh)}#nerve svg .glow{opacity:.14}#nerve svg .spark{fill:var(--head)}
+#nerve svg .body{fill:var(--gw);transition:opacity .2s}#nerve svg .body.old{fill:var(--bh)}
+.cell{position:absolute;padding:0;color:var(--ink);background:none;border:0;border-radius:10px;cursor:pointer;font:600 15px/17px 'Source Sans 3',sans-serif;text-align:center;white-space:nowrap;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg),0 0 6px var(--bg);transition:opacity .2s;touch-action:manipulation}
+.cell span{display:block}.cell:hover,.cell.picked{color:var(--head)}.cell:focus-visible{outline:2px solid var(--acc);outline-offset:3px}#nerve svg .lift{stroke:var(--head);stroke-width:2.5}
+.nerve.on .cell:not(.on),.nerve.find .cell:not(.hit){opacity:.24}.nerve.on #nerve svg .body:not(.on),.nerve.find #nerve svg .body:not(.hit){opacity:.2}.nerve.on #nerve svg .glow:not(.on),.nerve.find #nerve svg .glow:not(.hit){opacity:.03}
+.nerve.on #nerve svg .branch{opacity:.06}.nerve.find #nerve svg .branch{opacity:.1}.nerve.on #nerve svg .branch.on{opacity:.85}
+.keys{display:flex;flex-wrap:wrap;gap:4px 28px;margin:10px 0 0;max-width:none;color:var(--mut);font-size:16px}.keys i{display:inline-block;width:12px;height:12px;margin-right:9px;border-radius:50%;background:light-dark(#2f6fe0,#4c8dff)}.keys .old{background:light-dark(#c2570c,#d9772b)}
+#card{position:absolute;z-index:5;width:min(400px,100%);box-sizing:border-box;padding:18px 20px 14px;color:var(--ink);background:light-dark(#fff,#141926);border:1px solid light-dark(#aab2c4,#46506a);border-radius:10px;box-shadow:0 14px 44px light-dark(#0003,#000a);font-size:17px;line-height:1.5;outline:0}
+#card h3{font:600 23px/1.25 var(--serif);color:var(--head);margin:0 36px 8px 0}#card p{margin:0 0 12px}#card .shut{position:absolute;top:6px;right:6px;width:44px;height:44px;font-size:26px;line-height:1;background:none;border:0;color:var(--mut);cursor:pointer}
+#card .to{margin:0;color:var(--mut);font-size:15px}#card button{font-family:inherit}#card .to button,#card .step button{font-size:15px;min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--ink);cursor:pointer}#card .to button{margin:6px 6px 0 0}#card button:hover{border-color:var(--acc);color:var(--head)}
+#card .step{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}#card .step button{border:0;padding:4px 0;color:var(--acc);text-align:left}#card .step button:last-child{text-align:right;margin-left:auto}
+#words summary{cursor:pointer;color:var(--acc);padding:10px 0}
+@media(prefers-reduced-motion:no-preference){#card{animation:up .16s ease-out}@keyframes up{from{opacity:0;transform:translateY(6px)}}}
+@media(max-width:899px){#card{position:fixed;inset:auto 10px 10px;width:auto;max-height:62vh;overflow-y:auto;overscroll-behavior:contain}}
+  @media(max-width:760px){main dl{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body>
+<nav aria-label="Main navigation"><div><a href="../#about">About</a><a href="../#research">Research</a><a href="../skymap/">Sky maps</a><a href="../folded/">Folded data</a><a href="../#codes">Codes and data</a><a href="../#publications">Publications</a><a href="../#contact">Contact</a></div></nav>
+<main>
+<a class="home" href="../">Home</a>
+<h1 class="pg">Glossary</h1>
+<p>The ideas behind my research in simple words, from the black holes of my Ph.D. to the gravitational-wave background I look for now. Choose a word to read about it.</p>
+<input id="find" type="search" placeholder="Find a word" aria-label="Find a word in the glossary" autocomplete="off">
+<p id="none" role="status" hidden>No entry has that word.</p>
+<div class="nerve" hidden><div id="nerve"><svg aria-hidden="true"></svg></div><div id="card" role="dialog" aria-labelledby="card-t" tabindex="-1" hidden></div></div>
+<p class="keys" hidden><span><i class="old"></i>Black holes and gravity</span><span><i></i>Gravitational waves</span><span>The more words a cell is linked to, the bigger it is.</span></p>
+<details id="words" open><summary>All the words as a list</summary>
+<div class="jump"><a href="#gravity">Gravity and black holes</a><a href="#beyond">Beyond Einstein</a><a href="#heat">The heat of black holes</a><a href="#waves">Gravitational waves and what makes them</a><a href="#detectors">Listening for them</a><a href="#background">The gravitational-wave background</a><a href="#search">How we search for the background</a></div>
+<section id="gravity"><h2>Gravity and black holes</h2><dl>
+<div id="general-relativity"><dt>General relativity</dt><dd>Einstein's theory of gravity, from 1915. Gravity isn't a pull acting across empty space. Mass and energy bend space and time, and everything moves through that bent shape. The theory explained a small extra turn in Mercury's orbit that Newton's law could not.</dd></div>
+<div id="black-hole"><dt>Black hole</dt><dd>A region where gravity is so strong that nothing can get out, not even light. One forms when enough matter is squeezed into a small enough space, for example when a massive star collapses at the end of its life.</dd></div>
+<div id="event-horizon"><dt>Event horizon</dt><dd>The boundary of a black hole. What happens inside it can never affect someone outside. For the simplest black hole, twice the mass means a horizon twice as wide.</dd></div>
+<div id="no-hair"><dt>No-hair theorem</dt><dd>In general relativity, a black hole that has settled down is described by only three things: its mass, its electric charge and its spin. The simplest kind, named after Schwarzschild, has only mass. Adding charge gives Reissner-Nordström, adding spin gives Kerr, and adding both gives Kerr-Newman.</dd></div>
+<div id="quasinormal-modes"><dt>Quasinormal modes</dt><dd>A disturbed black hole rings like a bell, and the sound fades quickly. The pitch and the fading depend on the black hole, so they are its own characteristic sound.</dd></div>
+<div id="dark-matter"><dt>Dark matter</dt><dd>The way galaxies move and bend light shows that they hold more mass than we can see. The unseen part is called dark matter. Nobody knows yet what it is made of.</dd></div>
+<div id="cosmological-constant"><dt>Cosmological constant</dt><dd>A term in Einstein's equations. A positive one makes the expansion of the Universe speed up, which is what distant exploding stars show. The measured value is enormously smaller than quantum theory suggests, and that is one reason to look beyond Einstein's theory. Empty space with a positive constant is called de Sitter, and with a negative one, anti-de Sitter.</dd></div>
+</dl></section>
+<section id="beyond"><h2>Beyond Einstein</h2><dl>
+<div id="modified-gravity"><dt>Modified gravity</dt><dd>Einstein's theory has passed every test so far, but it doesn't include quantum physics. It also can't tell us what dark matter is, or why the expansion of the Universe is speeding up. Modified theories change the rules of gravity a little and ask what would follow.</dd></div>
+<div id="horava-lifshitz"><dt>Hořava-Lifshitz gravity</dt><dd>A theory proposed by Petr Hořava in 2009. Einstein treats space and time on the same footing. Here they behave differently at extremely high energies, which is meant to make gravity easier to combine with quantum physics. At low energies the theory is built to give back Einstein's.</dd></div>
+<div id="massive-gravity"><dt>Massive gravity</dt><dd>In quantum language, gravity is carried by a particle, the graviton, which has no mass in Einstein's theory. Massive gravity gives it one. That is harder than it sounds: for decades, attempts contained an unwanted "ghost" that made the theory unstable. A version without it was found in 2010.</dd></div>
+<div id="black-hole-solution"><dt>Black hole solution</dt><dd>An exact answer to the equations of a gravity theory that describes a black hole. New theories give new ones, often named after the people who found them. My thesis covers five: Kehagias-Sfetsos, Lü-Mei-Pope and Park in Hořava-Lifshitz gravity, and dRGT and BTZ in massive gravity.</dd></div>
+<div id="btz"><dt>BTZ black hole</dt><dd>A black hole in a simplified world with two dimensions of space instead of three, found in 1992 by Bañados, Teitelboim and Zanelli. It isn't meant to be realistic. It is a toy model in which hard questions become easier to work out.</dd></div>
+</dl></section>
+<section id="heat"><h2>The heat of black holes</h2><dl>
+<div id="black-hole-thermodynamics"><dt>Black hole thermodynamics</dt><dd>Black holes follow four laws that look just like the laws of heat. The strength of gravity at the horizon plays the part of temperature, and the area of the horizon plays the part of entropy. That lets us study black holes with the physics of heat.</dd></div>
+<div id="hawking-radiation"><dt>Hawking radiation</dt><dd>Black holes aren't perfectly black. Because of quantum physics they give off a faint glow, so they have a temperature. The heavier the black hole, the colder it is: one as heavy as the Sun would be less than a ten-millionth of a degree above absolute zero. Very small ones could glow away completely.</dd></div>
+<div id="entropy"><dt>Black hole entropy</dt><dd>Entropy measures in how many hidden ways something can be arranged and still look the same from outside. Counted over everything, it never goes down. A black hole's entropy is set by its size: a quarter of the area of its horizon, in the right units. When something falls in, the horizon grows, and that makes up for the entropy that disappeared inside.</dd></div>
+<div id="heat-capacity"><dt>Heat capacity</dt><dd>How much heat it takes to warm something up. If a black hole's heat capacity is positive, the black hole is stable. If it is negative, the black hole gets hotter as it loses energy, and it is unstable. The simplest black hole is of this second kind.</dd></div>
+<div id="phase-transition"><dt>Phase transition</dt><dd>A change from one state to another, like water freezing or boiling. A black hole can switch between stable and unstable. At that point its <a href="#heat-capacity">heat capacity</a> shoots up to infinity and changes sign. In my thesis I looked for these points. Several turned out to be of a smoother kind than boiling, called second order, and one black hole, BTZ, had none.</dd></div>
+<div id="entropy-spectrum"><dt>Entropy spectrum</dt><dd>If black holes follow quantum rules, their entropy may go up in steps, like a staircase instead of a ramp. For each black hole I studied, the steps were all the same size. For an electrically charged BTZ black hole, that size also depended on the black hole itself.</dd></div>
+<div id="geometrothermodynamics"><dt>Geometrothermodynamics</dt><dd>This turns the physics of heat into the shape of a surface. Each point is a state the black hole can be in. Where the curvature of the surface becomes infinite, the black hole is changing state. There are several ways to write down the energy of a black hole. Here the answer is the same for all of them, which wasn't true of earlier methods of this kind.</dd></div>
+</dl></section>
+<section id="waves"><h2>Gravitational waves and what makes them</h2><dl>
+<div id="gravitational-waves"><dt>Gravitational waves</dt><dd>Ripples in space and time, made when heavy objects speed up, circle each other or collide. They travel at the speed of light, and stretch and squeeze whatever they pass through by a tiny amount. LIGO first detected them directly in 2015.</dd></div>
+<div id="strain"><dt>Strain</dt><dd>The strength of a gravitational wave: how much a length changes, divided by the length itself. The first wave detected had a strain of about 10<sup>&minus;21</sup>. Over a 4 km detector arm, that is a few billionths of a billionth of a metre.</dd></div>
+<div id="polarisation"><dt>Polarisation</dt><dd>The pattern in which a wave stretches and squeezes. Einstein's theory allows two, called plus and cross. Other theories allow up to four more, so finding one of those would show that Einstein's theory isn't the full story.</dd></div>
+<div id="compact-binary"><dt>Compact binary</dt><dd>Two dense objects, such as black holes or neutron stars, circling each other. They lose energy to gravitational waves, so they spiral inwards, faster and faster, until they merge. If a black hole is left, it rings briefly and settles down. LIGO and Virgo have detected many of these mergers.</dd></div>
+<div id="chirp-mass"><dt>Chirp mass</dt><dd>One particular combination of the two masses in a compact binary. To a good first approximation, it decides how strong the signal is and how long the two objects take to merge.</dd></div>
+<div id="neutron-star"><dt>Neutron star and pulsar</dt><dd>A neutron star is a collapsed star somewhat heavier than the Sun but only around 10 km in radius. A pulsar is a spinning neutron star whose beam sweeps past us like a lighthouse, so we see regular pulses. The fastest turn hundreds of times a second.</dd></div>
+<div id="pulsar-glitch"><dt>Pulsar glitch</dt><dd>A pulsar slows down steadily, but now and then it suddenly speeds up a little. One explanation is that a fluid inside the star keeps spinning faster than the crust, and then passes some of that spin on all at once.</dd></div>
+<div id="continuous-waves"><dt>Continuous waves</dt><dd>A spinning neutron star that isn't perfectly round should send out one steady, very faint note. The unevenness is called a mountain, although it would be tiny. We listen for the note over months of data. None has been found yet.</dd></div>
+<div id="burst"><dt>Burst</dt><dd>A short signal whose shape is hard to predict, for example from a star that collapses and explodes as a supernova. With today's detectors, only a supernova in or very near our own Galaxy is likely to be close enough to hear.</dd></div>
+<div id="memory"><dt>Memory effect</dt><dd>You might expect a wave to pass and leave everything as it was. A gravitational wave can leave a small permanent change: two freely floating objects end up slightly closer together or farther apart than before.</dd></div>
+</dl></section>
+<section id="detectors"><h2>Listening for them</h2><dl>
+<div id="interferometer"><dt>LIGO, Virgo and KAGRA</dt><dd>Laser light is split in two, sent down two long arms at right angles, reflected by mirrors and brought back together. A passing gravitational wave changes the arm lengths slightly, and the light shows it. LIGO has two detectors in the United States, Virgo is in Italy, and KAGRA is underground in Japan.</dd></div>
+<div id="noise"><dt>Detector noise</dt><dd>Everything in the data that isn't a gravitational wave. The ground shakes, the mirrors and the fibres that hold them tremble with heat, and laser light arrives in uneven grains. The shaking matters most at low frequencies, and the graininess of light at high ones.</dd></div>
+<div id="observing-run"><dt>Observing run</dt><dd>A period when the detectors collect data, with breaks for upgrades in between. The runs of the present detectors are numbered O1, O2, O3 and O4.</dd></div>
+<div id="matched-filtering"><dt>Matched filtering</dt><dd>If we know what a signal should look like, we can compare that shape with the data and see where it fits. This finds signals much weaker than the noise. It works for two merging black holes, but not for a background, which is random.</dd></div>
+<div id="pulsar-timing"><dt>Pulsar timing array</dt><dd>Some pulsars are so regular that they work as clocks spread across our Galaxy. Very slow gravitational waves make their pulses arrive a little early or late, in a pattern shared between pulsars. In 2023 several teams reported evidence for a background found this way, most likely from pairs of giant black holes.</dd></div>
+<div id="binary-resonance"><dt>Binary resonance</dt><dd>Gravitational waves gently push and pull two stars in orbit. Pushes in step with the orbit add up, as when you push a swing at the right moment. Following such orbits over time could reveal waves at frequencies that other detectors miss.</dd></div>
+<div id="future-detectors"><dt>Einstein Telescope, Cosmic Explorer and LISA</dt><dd>Planned detectors. The Einstein Telescope in Europe and Cosmic Explorer in the United States should be about ten times more sensitive than upgraded versions of today's detectors. LISA will be three spacecraft 2.5 million km apart. Away from the shaking ground, it can hear much slower waves.</dd></div>
+</dl></section>
+<section id="background"><h2>The gravitational-wave background</h2><dl>
+<div id="gwb"><dt>Gravitational-wave background</dt><dd>Countless distant sources send out ripples in space, too faint to pick out one by one. Together they make a faint hum. It is like the murmur of a crowded party: you can't follow every voice, but you can still learn something about the crowd. LIGO, Virgo and KAGRA haven't detected it yet.</dd></div>
+<div id="astrophysical-background"><dt>Astrophysical background</dt><dd>The part made by dead and dying stars: pairs of black holes and neutron stars, spinning neutron stars and supernovae. For detectors like LIGO, merging pairs should be the strongest part. It can tell us about mergers much farther away than the ones we detect one by one.</dd></div>
+<div id="cosmological-background"><dt>Cosmological background</dt><dd>The part made in the very early Universe. For its first 370,000 years or so, the Universe was a hot fog that light couldn't cross. Gravitational waves pass straight through, so they could show us what happened before. This part is expected to be much weaker than the astrophysical one.</dd></div>
+<div id="popcorn"><dt>Popcorn background</dt><dd>How the background sounds depends on timing. Pairs of neutron stars stay in LIGO's range for minutes, so many signals overlap into a steady hiss. Pairs of black holes are heard for only seconds, with silence in between, like popcorn popping.</dd></div>
+<div id="inflation"><dt>Inflation</dt><dd>The idea that the Universe grew extremely fast in its first moments. Tiny quantum ripples would have been stretched to enormous sizes, leaving a very faint background of gravitational waves.</dd></div>
+<div id="early-phase-transition"><dt>Phase transition in the early Universe</dt><dd>As the young Universe cooled, it may have changed state, a bit like boiling water, with bubbles of the new state growing and colliding. The collisions, and the sound waves around them, would make gravitational waves. The <a href="#phase-transition">phase transitions</a> of black holes are a related idea, though the ones I found were mostly of a smoother kind.</dd></div>
+<div id="cosmic-strings"><dt>Cosmic strings</dt><dd>Very thin, very heavy threads of energy that may be left over from a change of state in the early Universe. They would wriggle at close to the speed of light, break off into loops, and shrink as they give off gravitational waves. Searches with LIGO and Virgo haven't found any.</dd></div>
+<div id="primordial-black-holes"><dt>Primordial black holes</dt><dd>Black holes that may have formed from very dense patches of the early Universe, not from dying stars. Some could be lighter than the Sun, which a collapsing star can't produce, so finding one that light would be strong evidence. They might also make up some of the <a href="#dark-matter">dark matter</a>.</dd></div>
+</dl></section>
+<section id="search"><h2>How we search for the background</h2><dl>
+<div id="cross-correlation"><dt>Cross-correlation</dt><dd>The background looks like noise, so it is very hard to find with one detector. Two detectors far apart have different noise but hear the same background. If we multiply their data together and add up the result for long enough, the noise averages away and the shared part remains.</dd></div>
+<div id="overlap"><dt>Overlap reduction function</dt><dd>Two detectors never hear the background in quite the same way, because they are in different places and turned differently. This function says how well they agree at each frequency. For the two LIGO detectors the agreement fades as the frequency goes up, and first drops to zero a little above 60 Hz.</dd></div>
+<div id="schumann"><dt>Correlated noise</dt><dd>Cross-correlation relies on the detectors having unrelated noise. Some of it isn't. Lightning keeps the space between the ground and the upper atmosphere ringing with electromagnetic waves, called Schumann resonances. They reach detectors all over the Earth and could be mistaken for a background.</dd></div>
+<div id="energy-density"><dt>Energy density, &Omega;<sub>GW</sub></dt><dd>The usual way to say how loud the background is. It compares the energy in the waves with all the energy in a flat universe, one where ordinary school geometry works. The number is tiny: at 25 Hz, the latest limit for the background from merging pairs is about two billionths.</dd></div>
+<div id="spectral-shape"><dt>Spectral shape</dt><dd>How the loudness of the background changes with frequency. Different sources give different shapes, often described by a single number called the spectral index. For &Omega;<sub>GW</sub> it is 2/3 for pairs of black holes spiralling together, and 0, a flat line, for simple inflation. For pulsars, 3 is often used.</dd></div>
+<div id="anisotropy"><dt>Isotropic and anisotropic</dt><dd>An isotropic background is equally loud from every direction. An anisotropic one is louder in some directions than in others, for example because galaxies aren't spread evenly. Our own motion through space also makes it a little uneven.</dd></div>
+<div id="radiometer"><dt>Gravitational-wave radiometer</dt><dd>A way to point two detectors at a spot in the sky without moving them. A wave from that spot reaches one detector slightly before the other. We correct for that delay before comparing the data, and the turning of the Earth helps us cover the sky.</dd></div>
+<div id="clean-map"><dt>Dirty map and clean map</dt><dd>The first map we get, the dirty map, is blurred: a single bright point is smeared into a teardrop or a figure of eight. Making a clean map means undoing the blur. It is difficult because the detectors are almost blind to some patterns on the sky, and there we would mostly be amplifying noise.</dd></div>
+<div id="angular-power"><dt>Spherical harmonics and angular power spectrum</dt><dd>A sky map can be built from simple patterns, from one that covers the whole sky down to fine ripples, much as a sound can be built from notes. The angular power spectrum says how strong the patterns of each size are. It suits a signal spread over the sky. For single points, pixels work better.</dd></div>
+<div id="asaf"><dt>All-sky, all-frequency search</dt><dd>A search that looks at every direction and every narrow band of frequency separately, without assuming what the source is. The result is one sky map for each frequency. It can pick up spinning neutron stars that nobody knows about. You can see such maps on the <a href="../skymap/">Sky maps</a> page.</dd></div>
+<div id="folding"><dt>Folding and PyStoch</dt><dd>The Earth turns the same way every day, so each day, measured by the stars, a pair of detectors sweeps the sky in the same way. Folding combines all the days of a run into one. PyStoch then turns the folded data into sky maps. Together they make the search several hundred times faster. There is more on the <a href="../folded/">Folded data</a> page.</dd></div>
+<div id="multi-component"><dt>Separating the components</dt><dd>Several backgrounds may be there at once, each with its own <a href="#spectral-shape">spectral shape</a>. If we look for one and ignore the others, we get a wrong answer for it. So we estimate them all together.</dd></div>
+<div id="snr"><dt>Signal-to-noise ratio and p-value</dt><dd>The signal-to-noise ratio says how far a result stands out from the noise. But if you look in enough places, noise alone will sometimes stand out too. The p-value says how likely that is, so a small one means the result is hard to blame on noise.</dd></div>
+<div id="upper-limit"><dt>Upper limit</dt><dd>A search that finds nothing still tells us something: if the signal were louder than a certain level, we would very probably have seen it. That level is the upper limit, usually given with 95% confidence.</dd></div>
+</dl></section>
+</details></main>
+<footer>&copy; Jishnu Suresh</footer>
+<script>// The words as a network of cells. The words and their explanations come from the list further down the page.
+(function(){
+const D={"lab":[["General","relativity"],["Black hole"],["Event horizon"],["No-hair","theorem"],["Quasinormal","modes"],["Dark matter"],["Cosmological","constant"],["Modified","gravity"],["Hořava-Lifshitz","gravity"],["Massive","gravity"],["Black hole","solution"],["BTZ black","hole"],["Black hole","thermodynamics"],["Hawking","radiation"],["Black hole","entropy"],["Heat capacity"],["Phase","transition"],["Entropy","spectrum"],["Geometrothermodynamics"],["Gravitational","waves"],["Strain"],["Polarisation"],["Compact","binary"],["Chirp mass"],["Neutron","star, pulsar"],["Pulsar glitch"],["Continuous","waves"],["Burst"],["Memory effect"],["LIGO, Virgo","and KAGRA"],["Detector","noise"],["Observing run"],["Matched","filtering"],["Pulsar","timing array"],["Binary","resonance"],["Future","detectors"],["Gravitational-wave","background"],["Astrophysical","background"],["Cosmological","background"],["Popcorn","background"],["Inflation"],["Early-Universe","phase transition"],["Cosmic","strings"],["Primordial","black holes"],["Cross-correlation"],["Overlap reduction","function"],["Correlated","noise"],["Energy","density"],["Spectral","shape"],["Isotropic and","anisotropic"],["Radiometer"],["Dirty map","and clean map"],["Angular power","spectrum"],["All-sky,","all-frequency"],["Folding","and PyStoch"],["Separating","the components"],["Signal-to-noise","ratio"],["Upper limit"]],"r":[15.3,20.2,9.4,5.4,7.6,9.4,7.6,13.2,9.4,12.1,12.1,12.1,14.3,9.4,10.8,9.4,12.1,9.4,7.6,20.9,9.4,10.8,18.7,5.4,15.3,5.4,9.4,7.6,5.4,17.9,13.2,5.4,10.8,13.2,7.6,7.6,20.9,12.1,12.1,12.1,9.4,10.8,9.4,10.8,14.3,7.6,9.4,9.4,13.2,10.8,10.8,12.1,7.6,12.1,9.4,7.6,9.4,5.4],"at":[{"w":1180,"h":863,"p":[[282,483],[267,296],[56,343],[202,372],[345,379],[391,490],[81,466],[264,594],[136,704],[282,674],[79,566],[175,477],[101,165],[316,83],[44,238],[206,75],[308,168],[156,248],[98,27],[556,362],[554,475],[446,424],[642,449],[495,203],[665,356],[545,84],[680,270],[632,145],[445,273],[723,576],[783,781],[510,645],[676,677],[608,578],[510,704],[665,771],[792,479],[774,363],[850,219],[809,291],[994,298],[729,173],[863,360],[570,255],[897,738],[1108,646],[946,594],[1013,436],[904,510],[867,663],[951,810],[979,664],[1124,741],[924,436],[1070,524],[841,589],[1060,806],[1132,587]]},{"w":740,"h":1256,"p":[[365,185],[271,264],[93,183],[166,69],[178,231],[383,308],[271,27],[412,82],[540,169],[637,180],[474,238],[489,99],[181,329],[322,410],[153,462],[56,351],[262,480],[286,343],[92,413],[456,539],[541,490],[484,350],[367,548],[639,498],[500,635],[557,418],[628,649],[715,575],[658,377],[277,684],[131,882],[56,750],[188,754],[286,763],[128,643],[209,611],[423,792],[644,728],[596,800],[514,711],[629,911],[476,871],[414,713],[399,625],[240,932],[125,985],[267,1056],[314,860],[431,943],[335,988],[337,1130],[286,1196],[207,1128],[485,1017],[433,1198],[493,1097],[86,1081],[122,1219]]},{"w":342,"h":2092,"p":[[125,344],[177,427],[280,182],[216,24],[128,197],[294,402],[64,86],[37,341],[64,262],[65,431],[221,254],[301,333],[282,474],[301,656],[123,502],[76,616],[216,701],[305,546],[177,568],[169,1042],[143,859],[66,715],[168,954],[278,804],[134,1126],[56,866],[44,1008],[317,923],[56,1070],[181,1207],[305,1493],[280,985],[189,1284],[52,1235],[41,1150],[301,1195],[193,1449],[286,1263],[147,1355],[46,1323],[41,1491],[274,1354],[84,1424],[294,1033],[223,1607],[72,1588],[298,1661],[261,1728],[181,1531],[172,1770],[72,1860],[181,1907],[281,1975],[56,1719],[48,1964],[60,1651],[278,1838],[203,2056]]}],"links":[["general-relativity","black-hole"],["general-relativity","cosmological-constant"],["general-relativity","dark-matter"],["general-relativity","modified-gravity"],["general-relativity","gravitational-waves"],["black-hole","event-horizon"],["black-hole","no-hair"],["black-hole","quasinormal-modes"],["black-hole","black-hole-thermodynamics"],["black-hole","compact-binary"],["black-hole","primordial-black-holes"],["modified-gravity","horava-lifshitz"],["modified-gravity","massive-gravity"],["modified-gravity","dark-matter"],["horava-lifshitz","black-hole-solution"],["horava-lifshitz","general-relativity"],["massive-gravity","black-hole-solution"],["massive-gravity","btz"],["massive-gravity","gravitational-waves"],["massive-gravity","general-relativity"],["black-hole-thermodynamics","hawking-radiation"],["black-hole-thermodynamics","entropy"],["black-hole-thermodynamics","heat-capacity"],["black-hole-thermodynamics","event-horizon"],["entropy","entropy-spectrum"],["entropy","event-horizon"],["entropy","black-hole"],["heat-capacity","phase-transition"],["heat-capacity","black-hole"],["phase-transition","geometrothermodynamics"],["phase-transition","early-phase-transition"],["phase-transition","btz"],["phase-transition","black-hole"],["gravitational-waves","strain"],["gravitational-waves","polarisation"],["gravitational-waves","compact-binary"],["gravitational-waves","continuous-waves"],["gravitational-waves","interferometer"],["gravitational-waves","memory"],["gravitational-waves","burst"],["compact-binary","chirp-mass"],["compact-binary","matched-filtering"],["compact-binary","neutron-star"],["compact-binary","interferometer"],["continuous-waves","neutron-star"],["neutron-star","pulsar-glitch"],["neutron-star","pulsar-timing"],["interferometer","observing-run"],["interferometer","noise"],["interferometer","future-detectors"],["interferometer","pulsar-timing"],["noise","matched-filtering"],["noise","schumann"],["pulsar-timing","binary-resonance"],["pulsar-timing","gwb"],["pulsar-timing","gravitational-waves"],["pulsar-timing","compact-binary"],["gwb","astrophysical-background"],["gwb","cosmological-background"],["gwb","gravitational-waves"],["gwb","cross-correlation"],["gwb","energy-density"],["gwb","interferometer"],["astrophysical-background","popcorn"],["astrophysical-background","compact-binary"],["astrophysical-background","neutron-star"],["astrophysical-background","burst"],["cosmological-background","inflation"],["cosmological-background","early-phase-transition"],["cosmological-background","primordial-black-holes"],["cosmological-background","gravitational-waves"],["early-phase-transition","cosmic-strings"],["early-phase-transition","gravitational-waves"],["cross-correlation","overlap"],["cross-correlation","schumann"],["cross-correlation","radiometer"],["cross-correlation","snr"],["cross-correlation","noise"],["energy-density","spectral-shape"],["energy-density","compact-binary"],["spectral-shape","multi-component"],["spectral-shape","compact-binary"],["spectral-shape","neutron-star"],["spectral-shape","inflation"],["spectral-shape","gwb"],["snr","upper-limit"],["snr","noise"],["radiometer","anisotropy"],["radiometer","clean-map"],["radiometer","folding"],["anisotropy","asaf"],["anisotropy","angular-power"],["anisotropy","gwb"],["clean-map","angular-power"],["clean-map","noise"],["black-hole-solution","black-hole-thermodynamics"],["black-hole-solution","black-hole"],["quasinormal-modes","compact-binary"],["cosmological-constant","modified-gravity"],["dark-matter","primordial-black-holes"],["btz","entropy-spectrum"],["btz","black-hole-solution"],["btz","black-hole"],["hawking-radiation","primordial-black-holes"],["hawking-radiation","black-hole"],["polarisation","modified-gravity"],["polarisation","general-relativity"],["polarisation","strain"],["strain","interferometer"],["matched-filtering","cross-correlation"],["matched-filtering","gwb"],["asaf","continuous-waves"],["asaf","folding"],["asaf","neutron-star"],["asaf","clean-map"],["future-detectors","gwb"],["entropy-spectrum","black-hole"],["geometrothermodynamics","black-hole-thermodynamics"],["binary-resonance","gravitational-waves"],["popcorn","compact-binary"],["popcorn","gwb"],["popcorn","neutron-star"],["popcorn","interferometer"],["inflation","gwb"],["cosmic-strings","gravitational-waves"],["cosmic-strings","interferometer"],["overlap","interferometer"],["schumann","gwb"],["multi-component","gwb"],["folding","clean-map"]]},box=document.querySelector('.nerve'),net=document.getElementById('nerve'),card=document.getElementById('card'),svg=net.querySelector('svg'),NS=svg.namespaceURI,calm=matchMedia('(prefers-reduced-motion:reduce)');
+const ids=[],st={};let picked=null,over=null,W=0,at=null,drag=false,running=false;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sv=(t,c,p)=>{const e=document.createElementNS(NS,t);e.setAttribute('class',c);p.append(e);return e};
+const rand=i=>{const x=Math.sin(i*127.1+11.7)*43758.5;return x-Math.floor(x)};
+const G=[0,1,2,3].map(()=>sv('g','',svg));
+document.querySelectorAll('#words section').forEach((s,i)=>s.querySelectorAll('dl>div').forEach(d=>{
+  const n=ids.length,old=i<3?' old':'',b=el('button','cell');b.type='button';b.setAttribute('aria-haspopup','dialog');
+  D.lab[n].forEach(x=>b.append(el('span','',x),' '));net.append(b);ids.push(d.id);
+  const c=st[d.id]={id:d.id,b,d,old:i<3,r:D.r[n],n,l:[],near:[],name:D.lab[n].join(' ')};
+  c.glow=sv('circle','glow body'+old,G[1]);c.glow.setAttribute('r',c.r*1.9);c.body=sv('path','body'+old,G[3]);
+  bind(c);
+}));
+const L=D.links.map(([a,b],i)=>{a=st[a];b=st[b];const l={a,b,bend:(rand(i+3)-.5)*.3,p:sv('path','branch'+(a.old&&b.old?' old':''),G[0])};a.l.push(l);b.l.push(l);a.near.push(b.id);b.near.push(a.id);return l});
+ids.forEach(k=>{const c=st[k];c.near.sort((a,b)=>st[b].l.length-st[a].l.length);c.b.setAttribute('aria-label',c.name+', linked to '+c.l.length+(c.l.length>1?' words':' word'))});
+const sparks=calm.matches?[]:[0,1,2].map(i=>{const e=sv('circle','spark',G[2]);e.setAttribute('r',2.6);e.style.display='none';return{e,wait:i*40}});
+
+// a branch is as thick at each end as that cell has links
+function curve(l){
+  const{a,b}=l,dx=b.x-a.x,dy=b.y-a.y;l.cx=(a.x+b.x)/2-dy*l.bend;l.cy=(a.y+b.y)/2+dx*l.bend;
+  const side=(n)=>{const x=l.cx-n.x,y=l.cy-n.y,d=Math.hypot(x,y)||1,w=.8+n.l.length*.42;return[-y/d*w,x/d*w]},p=side(a),q=side(b),d=Math.hypot(dx,dy)||1,m=.35+(a.l.length+b.l.length)*.045,u=-dy/d*m,v=dx/d*m,f=(...z)=>z.map(k=>k.toFixed(1)).join(' ');
+  l.p.setAttribute('d','M'+f(a.x+p[0],a.y+p[1])+'Q'+f(l.cx+u,l.cy+v,b.x-q[0],b.y-q[1])+'L'+f(b.x+q[0],b.y+q[1])+'Q'+f(l.cx-u,l.cy-v,a.x-p[0],a.y-p[1])+'Z');
+}
+function soma(c){
+  const dirs=c.l.map(l=>Math.atan2(l.cy-c.y,l.cx-c.x)),p=[];
+  for(let i=0;i<40;i++){const t=i/40*6.2832;let m=0;dirs.forEach(d=>{const k=Math.cos(t-d);if(k>.9)m=Math.max(m,(k-.9)*10)});const r=c.r*(.86+.36*m*m);p.push((c.x+Math.cos(t)*r).toFixed(1)+' '+(c.y+Math.sin(t)*r).toFixed(1))}
+  c.body.setAttribute('d','M'+p.join('L')+'Z');c.glow.setAttribute('cx',c.x);c.glow.setAttribute('cy',c.y);
+}
+function sit(c){const w=c.b.offsetWidth/2;c.b.style.left=c.x-w+'px';c.b.style.top=c.y-c.r-5+'px'}
+function place(){
+  const w=box.clientWidth;if(!w||w===W)return;W=w;at=D.at.find(a=>a.w<=w+40)||D.at[D.at.length-1];
+  net.style.height=at.h+'px';svg.setAttribute('viewBox',`0 0 ${w} ${at.h}`);
+  ids.forEach((k,i)=>{const c=st[k];c.x=at.p[i][0]*w/at.w;c.y=at.p[i][1];c.b.style.paddingTop=c.r*2+9+'px';c.b.style.minWidth='44px';sit(c)});
+  L.forEach(curve);ids.forEach(k=>soma(st[k]));if(picked)put();
+}
+function light(){
+  const id=picked||over;box.classList.toggle('on',!!id);
+  ids.forEach(k=>{const c=st[k],on=!!id&&(k===id||st[id].near.includes(k));[c.b,c.body,c.glow].forEach(e=>e.classList.toggle('on',on));c.body.classList.toggle('lift',k===id)});
+  L.forEach(l=>{l.on=!!id&&(l.a.id===id||l.b.id===id);l.p.classList.toggle('on',l.on)});
+}
+function bind(c){
+  const b=c.b;let moved=false;
+  b.addEventListener('click',e=>{e.stopPropagation();if(moved){moved=false;return}picked===c.id?shut():open(c.id)});
+  b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!drag){over=c.id;light()}});b.addEventListener('pointerleave',()=>{if(!drag){over=null;light()}});
+  b.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType!=='mouse'||e.button)return;
+    const x0=e.clientX,y0=e.clientY,x=c.x,y=c.y;
+    const mv=v=>{const dx=v.clientX-x0,dy=v.clientY-y0;if(!moved&&Math.hypot(dx,dy)<5)return;moved=drag=true;c.x=Math.max(20,Math.min(W-20,x+dx));c.y=Math.max(20,Math.min(at.h-30,y+dy));sit(c);c.l.forEach(l=>{curve(l);soma(l.a===c?l.b:l.a)});soma(c)};
+    const up=()=>{drag=false;removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(picked===c.id)put();setTimeout(()=>moved=false,0)};
+    addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+}
+// small signals travel along the branches
+function fire(g){
+  const id=picked||over;let from=g.at;if(id&&!(from&&from.l.some(l=>l.on)))from=st[id];if(!from)from=st[ids[Math.floor(Math.random()*ids.length)]];
+  let ls=from.l.filter(l=>!id||l.on);if(ls.length>1)ls=ls.filter(l=>l!==g.l);g.l=ls[Math.floor(Math.random()*ls.length)];if(!g.l){g.at=null;g.wait=30;return}g.back=from===g.l.b;g.t=0;
+}
+function frame(){
+  if(document.hidden||!box.offsetParent){running=false;return}
+  sparks.forEach(g=>{if(g.wait>0){g.wait--;g.e.style.display='none';return}if(!g.l){fire(g);if(!g.l)return}
+    const l=g.l;g.t+=1.5/(Math.hypot(l.a.x-l.b.x,l.a.y-l.b.y)||1);const t=Math.min(1,g.t),u=g.back?1-t:t,v=1-u;
+    g.e.setAttribute('cx',v*v*l.a.x+2*u*v*l.cx+u*u*l.b.x);g.e.setAttribute('cy',v*v*l.a.y+2*u*v*l.cy+u*u*l.b.y);g.e.style.display='';if(t>=1){g.at=g.back?l.a:l.b;fire(g)}});
+  requestAnimationFrame(frame);
+}
+function wake(){if(!running&&sparks.length){running=true;requestAnimationFrame(frame)}}
+function put(){card.style.left=card.style.top='';if(innerWidth<900)return;
+  const s=st[picked],cw=card.offsetWidth,ch=card.offsetHeight,half=s.b.offsetWidth/2+14;
+  const y=Math.max(0,Math.min(at.h-ch,s.y-60)),hides=x=>s.near.filter(k=>{const n=st[k],m=n.b.offsetWidth/2;return n.x+m>x&&n.x-m<x+cw&&n.y+n.r+30>y&&n.y-n.r<y+ch}).length;
+  const xs=[s.x+half,s.x-half-cw].filter(x=>x>=0&&x+cw<=W).sort((a,b)=>hides(a)-hides(b));   // the side that hides fewer linked words
+  card.style.left=(xs.length?xs[0]:Math.max(0,W-cw))+'px';card.style.top=y+'px'}
+const go=(id,t)=>{const b=el('button','',t||st[id].name);b.type='button';b.addEventListener('click',()=>open(id));return b};
+function open(id){
+  if(picked)st[picked].b.classList.remove('picked');picked=id;const s=st[id];s.b.classList.add('picked');light();
+  const x=el('button','shut','×');x.type='button';x.setAttribute('aria-label','Close');x.addEventListener('click',shut);
+  const h=el('h3');h.id='card-t';h.innerHTML=s.d.querySelector('dt').innerHTML;
+  const p=el('p');[...s.d.querySelector('dd').childNodes].forEach(n=>p.append(n.cloneNode(true)));
+  const to=el('p','to','Linked to '+s.near.length+(s.near.length>1?' words':' word'));to.append(el('br'),...s.near.map(n=>go(n)));
+  const step=el('div','step'),i=ids.indexOf(id);if(i)step.append(go(ids[i-1],'← '+st[ids[i-1]].name));if(i<ids.length-1)step.append(go(ids[i+1],st[ids[i+1]].name+' →'));
+  card.replaceChildren(x,h,p,to,step);card.hidden=false;card.scrollTop=0;put();card.focus({preventScroll:true});
+  const small=innerWidth<900,r=(small?s.b:card).getBoundingClientRect(),q=s.b.getBoundingClientRect(),low=small?card.getBoundingClientRect().top-12:innerHeight-12,top=Math.min(r.top,q.top),bot=Math.max(r.bottom,q.bottom);
+  const by=top<76?top-76:bot>low?Math.min(bot-low,top-76):0;if(by)scrollBy({top:by,behavior:calm.matches?'auto':'smooth'});
+}
+function shut(){if(!picked)return;const b=st[picked].b;b.classList.remove('picked');const back=card.contains(document.activeElement);picked=null;card.hidden=true;light();if(back)b.focus({preventScroll:true})}
+card.addEventListener('click',e=>{e.stopPropagation();const a=e.target.closest('a[href^="#"]');if(a&&st[a.hash.slice(1)]){e.preventDefault();open(a.hash.slice(1))}});
+document.addEventListener('click',shut);addEventListener('keydown',e=>{if(e.key==='Escape')shut()});document.addEventListener('visibilitychange',wake);
+document.getElementById('words').open=false;box.hidden=document.querySelector('.keys').hidden=false;place();new ResizeObserver(()=>{place();wake()}).observe(box);if(document.fonts)document.fonts.ready.then(()=>ids.forEach(k=>sit(st[k])));
+const hash=()=>{const id=location.hash.slice(1);if(st[id]&&!document.getElementById('words').open)open(id)};addEventListener('hashchange',hash);if(location.hash)hash();
+window.netFind=hits=>{box.classList.toggle('find',!!hits);ids.forEach(k=>[st[k].b,st[k].body,st[k].glow].forEach(e=>e.classList.toggle('hit',!!hits&&hits.has(k))))};
+})();
+
+{const q=document.getElementById('find'),none=document.getElementById('none'),secs=[...document.querySelectorAll('main section')];
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const all=secs.map(s=>[s,[...s.querySelectorAll('dl>div')].map(d=>[d,plain(d.querySelector('dt').textContent+' '+[...d.querySelector('dd').childNodes].filter(n=>n.className!='src').map(n=>n.textContent).join(''))])]);
+const run=()=>{const w=plain(q.value).split(/\s+/).filter(Boolean),hits=new Set;let n=0;for(const [s,ds] of all){let k=0;for(const [d,t] of ds){d.hidden=!w.every(x=>t.includes(x));if(!d.hidden){k++;hits.add(d.id)}}s.hidden=!k;n+=k}none.hidden=n>0;netFind(w.length?hits:null)};
+q.addEventListener('input',run);
+document.addEventListener('click',e=>{const a=e.target.closest('main a[href^="#"]');if(a&&q.value){q.value='';run()}})}
+</script>
+</body>
+</html>
