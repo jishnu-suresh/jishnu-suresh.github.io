@@ -66,3 +66,4 @@ dialog{border:0;padding:0;background:none;max-width:none;max-height:none;margin:
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start}.jobs li>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:0 24px}.jobs li p{margin:0}
 @media(max-width:760px){.cols,.jobs li>div{grid-template-columns:minmax(0,1fr)}#easy{columns:1}}
 .cols>p,.cols>div>p:first-child{margin-top:0}@media(max-width:760px){.cols>p+p{margin-top:0}}
+.stories{list-style:none;margin:0;padding:0}aside .stories li{display:grid;grid-template-columns:132px minmax(0,1fr)!important;gap:16px!important;align-items:center;padding:10px 0;line-height:1.35}.stories img{display:block;width:100%;height:auto;border-radius:6px}.stories div a{font-weight:600}.stories p{margin:3px 0 0;color:var(--mut);font-size:16px}
