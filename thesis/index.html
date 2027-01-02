@@ -12,37 +12,37 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 :root{--sun:#FFC21A;--sun-light:#FFD34D;--sun-pale:#FFE07A;--sun-white:#FFF0B8;--sun-shade:#F2B200;--cobalt:#1E5BFF;--cobalt-tint:#E8EFFF;--sky:#48B0FF;--sky-shade:#2A8FE8;--grass:#12A150;--grass-light:#3DDC84;--grass-dark:#0B7A3B;--orange:#F5650F;--pink:#FF94C8;--grape:#8D6CF0;--white:#FFFFFF;--card:#F4EFE9;--track:#E2DBD2;--ink:#26221F;--muted:#6B635A}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;color-scheme:light;display:flex;flex-direction:column;color:var(--ink);background:var(--bg,var(--cobalt));font:500 18px/1.5 "DM Sans",system-ui,sans-serif;overflow:hidden}
+body{margin:0;color-scheme:light;display:flex;flex-direction:column;color:var(--ink);background:var(--bg,var(--cobalt));font:400 19px/1.5 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
 #book{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}
 #book::-webkit-scrollbar{display:none}
 section{flex:0 0 100%;height:100%;overflow-x:hidden;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;background:var(--c);color:var(--t,var(--ink))}
 .in{min-height:100%;max-width:1240px;margin:auto;padding:28px max(4vw,20px) 20px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
 .in>svg{display:block;width:100%;max-height:calc(100vh - 130px);overflow:visible;order:2;clip-path:inset(-100vh -100vw -100vh -24px)}
-h1,h2{margin:0;font-weight:700;text-wrap:balance}
-h1{font-size:clamp(40px,6vw,76px);line-height:1.02;letter-spacing:-1.5px}
-h2{font-size:clamp(30px,3.9vw,44px);line-height:1.07;letter-spacing:-1px}
+h1,h2{margin:0;font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(44px,6.6vw,84px);line-height:1;letter-spacing:-.5px}
+h2{font-size:clamp(34px,4.3vw,50px);line-height:1.05;letter-spacing:0}
 p{margin:16px 0 0;max-width:34em;text-wrap:pretty}
-svg text{font-family:"DM Sans",system-ui,sans-serif;font-weight:600;font-size:25px;fill:currentColor}
+svg text{font-family:"Source Sans 3",system-ui,sans-serif;font-weight:600;font-size:25px;fill:currentColor}
 .sm{font-size:15px}
 .cards{grid-template-columns:1fr;align-content:center;gap:24px}
 .cards p{max-width:44em}
 ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 li{background:var(--white);color:var(--ink);border-radius:20px;padding:16px;font-size:16px;line-height:1.4}
 li svg{display:block;width:100%;max-height:170px;margin-bottom:12px}
-li b{display:block;font-size:18px;line-height:1.2;margin-bottom:6px;overflow-wrap:break-word}
+li b{display:block;font:600 22px/1.15 "EB Garamond",Garamond,Georgia,serif;margin-bottom:6px;overflow-wrap:break-word}
 .dial{margin-top:22px;background:var(--sun-pale);border-radius:20px;padding:16px 20px;max-width:34em}
 .dial label{font-weight:600;font-size:16px}
 .dial div{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);cursor:pointer;display:block}
 #say{margin-top:10px;min-height:6em}
-#say b{font-weight:700}
+#say b{font-weight:600}
 nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(4vw,20px) 16px;max-width:1240px;width:100%;margin:0 auto;color:var(--ink);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
-button{font:600 16px/1.25 "DM Sans",system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--ink);color:var(--white);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+button{font:600 16px/1.25 "Source Sans 3",system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:var(--ink);color:var(--white);cursor:pointer;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
 button:active{transform:scale(.97)}
 body.blue nav{color:var(--white)}body.blue button{background:var(--white);color:var(--ink)}
 body.plain button{background:var(--cobalt);color:var(--white)}
@@ -59,7 +59,7 @@ body.blue :focus-visible{outline-color:var(--white)}
 .in>svg{order:0;max-height:36vh;clip-path:inset(-100vh -100vw 0 -100vw)}
 }
 @media(max-width:640px){
-body{font-size:17px}
+body{font-size:18px}
 .in{gap:16px}
 ul{grid-template-columns:1fr}
 li{display:grid;grid-template-columns:96px 1fr;gap:0 14px;align-items:center}li svg{margin:0}
@@ -258,7 +258,7 @@ $('five').innerHTML=L.map(([n,s,p])=>`<li>${p}<div><b>${n}</b>${s}</div></li>`).
 // Calm or touchy. Temperature against horizon radius r, thesis eq. 2.14 with omega = 1
 {
 const T=r=>1/r-1/(2*r**3), RC=Math.sqrt(1.5), TM=T(RC), Y=440;
-draw('p5',circ(270,300,290,'sun-pale')+`<path id="gr" fill="${C('orange')}"/><g id="ball"></g>${therm(560,330,1.15,.5,'happy',[[-60,-26],[58,-26]],'id="merc"')}<text id="lab" x="270" y="530" text-anchor="middle" style="font-size:30px;font-weight:700"></text>`,'sun-light');
+draw('p5',circ(270,300,290,'sun-pale')+`<path id="gr" fill="${C('orange')}"/><g id="ball"></g>${therm(560,330,1.15,.5,'happy',[[-60,-26],[58,-26]],'id="merc"')}<text id="lab" x="270" y="530" text-anchor="middle" style="font-size:31px;font-weight:600"></text>`,'sun-light');
 const merc=$('p5').querySelector('#merc');
 let was='';
 const upd=()=>{
@@ -309,7 +309,7 @@ fill('M-900 440Q320 380 1500 440V1200H-900Z','sky-shade')+
 line('M76 372L20 318M324 372L376 322','ink',18)+hole(200,330,112,'flat',['grape','pink'],1)+
 therm(530,410,1.15,.02,'worry',[[-64,-6],[44,-104]])+
 line('M456 268h34','white',7)+txt(390,277,'Zero')+
-`<text x="566" y="190" style="font-size:150px;font-weight:700;fill:var(--sun)">?</text>`);
+`<text x="566" y="190" style="font-size:150px;font-weight:600;fill:var(--sun)">?</text>`);
 
 // Turning pages
 const book=$('book'),P=[...book.children],N=P.length;
